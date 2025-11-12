@@ -1,0 +1,36 @@
+@extends('admin.layout')
+
+@section('content')
+<link rel="stylesheet" href="{{ asset('css/lessons.css') }}">
+
+<div class="lesson-page">
+    <div class="lesson-container">
+        <a href="{{ route('admin.lessons.index') }}" class="back-link">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+            Späť na zoznam
+        </a>
+        
+        <div class="lesson-header">
+            <h1 class="lesson-title">Nová lekcia</h1>
+        </div>
+        
+        @if ($errors->any())
+            <div class="alert-box error">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form action="{{ route('admin.lessons.store') }}" method="POST" class="lesson-form">
+            @csrf
+            
+            @include('admin.lessons._form')
+        </form>
+    </div>
+</div>
+@endsection

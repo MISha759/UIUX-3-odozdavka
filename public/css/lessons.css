@@ -1,0 +1,764 @@
+/* =====================================================
+   MINIMALISTICKÝ DIZAJN PRE LEKCIE
+   ===================================================== */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* =====================================================
+   ZÁKLADNÉ ŠTÝLY
+   ===================================================== */
+
+.lesson-page {
+    background-color: #FAFAFA;
+    min-height: 100vh;
+    padding: 48px 32px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.lesson-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =====================================================
+   BACK LINK
+   ===================================================== */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #3B82F6;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 32px;
+    transition: color 150ms ease-in-out;
+}
+
+.back-link:hover {
+    color: #2563EB;
+}
+
+.back-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* =====================================================
+   HLAVIČKA
+   ===================================================== */
+
+.lesson-header {
+    margin-bottom: 48px;
+}
+
+.lesson-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #1A1A1A;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+/* =====================================================
+   FORMULÁR - ZÁKLADNÉ ŠTÝLY
+   ===================================================== */
+
+.lesson-form {
+    background: #FFFFFF;
+    border-radius: 8px;
+    padding: 48px;
+    border: 1px solid #E5E5E5;
+}
+
+.form-group {
+    margin-bottom: 32px;
+}
+
+.form-group:last-of-type {
+    margin-bottom: 0;
+}
+
+.form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6B6B6B;
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+}
+
+/* =====================================================
+   TEXTOVÉ POLE - NÁZOV LEKCIE
+   ===================================================== */
+
+.form-input {
+    width: 100%;
+    height: 56px;
+    padding: 0 16px;
+    font-size: 18px;
+    font-weight: 400;
+    color: #1A1A1A;
+    background: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 6px;
+    transition: all 150ms ease-in-out;
+    font-family: 'Inter', sans-serif;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #3B82F6;
+}
+
+.form-input::placeholder {
+    color: #A0A0A0;
+}
+
+/* =====================================================
+   MARKDOWN EDITOR
+   ===================================================== */
+
+.markdown-editor-wrapper {
+    margin-bottom: 48px;
+}
+
+/* Toolbar */
+.markdown-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px;
+    background: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    height: 48px;
+}
+
+.toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 8px;
+}
+
+.toolbar-group:not(:last-child) {
+    border-right: 1px solid #E5E5E5;
+}
+
+.toolbar-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    color: #6B6B6B;
+    cursor: pointer;
+    transition: all 150ms ease-in-out;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.toolbar-button:hover {
+    background: #F5F5F5;
+    color: #1A1A1A;
+}
+
+.toolbar-button.active {
+    background: #E5E5E5;
+    color: #1A1A1A;
+}
+
+.toolbar-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* View Toggle */
+.view-toggle {
+    margin-left: auto;
+    display: flex;
+    gap: 2px;
+    background: #F5F5F5;
+    border-radius: 4px;
+    padding: 2px;
+}
+
+.view-toggle-button {
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #6B6B6B;
+    background: transparent;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 150ms ease-in-out;
+}
+
+.view-toggle-button.active {
+    background: #3B82F6;
+    color: #FFFFFF;
+}
+
+/* Editor a Preview */
+.markdown-content-wrapper {
+    display: flex;
+    min-height: 600px;
+    border: 1px solid #E5E5E5;
+    border-radius: 0 0 6px 6px;
+    background: #FFFFFF;
+}
+
+.markdown-editor-pane,
+.markdown-preview-pane {
+    flex: 1;
+    padding: 24px;
+}
+
+.markdown-editor-pane {
+    background: #FAFAFA;
+}
+
+.markdown-textarea {
+    width: 100%;
+    min-height: 100%;
+    padding: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #1A1A1A;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: vertical;
+}
+
+.markdown-preview-pane {
+    border-left: 1px solid #E5E5E5;
+    background: #FFFFFF;
+    overflow-y: auto;
+}
+
+/* Single view modes */
+.view-mode-editor .markdown-preview-pane {
+    display: none;
+}
+
+.view-mode-preview .markdown-editor-pane {
+    display: none;
+}
+
+.view-mode-editor .markdown-content-wrapper,
+.view-mode-preview .markdown-content-wrapper {
+    display: block;
+}
+
+/* =====================================================
+   MARKDOWN PREVIEW ŠTÝLY
+   ===================================================== */
+
+.markdown-preview {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #1A1A1A;
+}
+
+.markdown-preview h1 {
+    font-size: 32px;
+    font-weight: 600;
+    color: #1A1A1A;
+    margin: 0 0 24px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #E5E5E5;
+    letter-spacing: -0.02em;
+}
+
+.markdown-preview h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1A1A1A;
+    margin: 32px 0 16px 0;
+    letter-spacing: -0.01em;
+}
+
+.markdown-preview h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1A1A1A;
+    margin: 24px 0 12px 0;
+}
+
+.markdown-preview p {
+    margin: 0 0 16px 0;
+}
+
+.markdown-preview strong {
+    font-weight: 600;
+    color: #1A1A1A;
+}
+
+.markdown-preview em {
+    font-style: italic;
+}
+
+.markdown-preview code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    background: #F5F5F5;
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: #DC2626;
+}
+
+.markdown-preview pre {
+    background: #1A1A1A;
+    color: #FAFAFA;
+    padding: 16px;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 16px 0;
+}
+
+.markdown-preview pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    border-radius: 0;
+    font-size: 14px;
+}
+
+.markdown-preview ul,
+.markdown-preview ol {
+    margin: 16px 0;
+    padding-left: 24px;
+}
+
+.markdown-preview li {
+    margin: 8px 0;
+}
+
+.markdown-preview a {
+    color: #3B82F6;
+    text-decoration: none;
+    transition: color 150ms ease-in-out;
+}
+
+.markdown-preview a:hover {
+    color: #2563EB;
+    text-decoration: underline;
+}
+
+.markdown-preview .wikilink {
+    color: #8B5CF6;
+    font-weight: 500;
+}
+
+.markdown-preview .wikilink:hover {
+    color: #7C3AED;
+}
+
+.markdown-preview img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin: 24px auto;
+    display: block;
+    border: 1px solid #E5E5E5;
+    transition: border 0.2s;
+}
+
+.markdown-preview img:hover {
+    border-color: #3B82F6;
+}
+
+.markdown-preview img[src=""] {
+    display: none;
+}
+
+/* Image with caption */
+.markdown-preview p img {
+    margin: 16px auto;
+}
+
+.markdown-preview blockquote {
+    border-left: 3px solid #3B82F6;
+    padding-left: 16px;
+    margin: 16px 0;
+    color: #6B6B6B;
+    font-style: italic;
+}
+
+/* =====================================================
+   MATHEMATICAL FORMULAS
+   ===================================================== */
+
+.markdown-preview .math-block {
+    margin: 24px 0;
+    padding: 20px;
+    background: #FAFAFA;
+    border: 1px solid #E5E5E5;
+    border-radius: 6px;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.markdown-preview .math-inline {
+    display: inline-block;
+    margin: 0 2px;
+}
+
+.katex {
+    font-size: 1.1em;
+}
+
+.katex-display {
+    margin: 0;
+}
+
+.katex-error {
+    color: #DC2626;
+    background: #FEE2E2;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+/* =====================================================
+   AKČNÉ TLAČIDLÁ
+   ===================================================== */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 32px;
+    border-top: 1px solid #E5E5E5;
+}
+
+.form-actions-left {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-primary {
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #FFFFFF;
+    background: #3B82F6;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 150ms ease-in-out;
+    font-family: 'Inter', sans-serif;
+}
+
+.btn-primary:hover {
+    background: #2563EB;
+}
+
+.btn-primary:disabled {
+    background: #A0A0A0;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #6B6B6B;
+    background: transparent;
+    border: 1px solid #E5E5E5;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 150ms ease-in-out;
+    font-family: 'Inter', sans-serif;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-secondary:hover {
+    background: #F5F5F5;
+}
+
+.btn-delete {
+    padding: 0;
+    font-size: 16px;
+    font-weight: 400;
+    color: #DC2626;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 150ms ease-in-out;
+    font-family: 'Inter', sans-serif;
+}
+
+.btn-delete:hover {
+    text-decoration: underline;
+}
+
+/* =====================================================
+   AUTO-SAVE INDIKÁTOR
+   ===================================================== */
+
+.autosave-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #6B6B6B;
+    padding: 8px 0;
+}
+
+.autosave-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10B981;
+}
+
+/* =====================================================
+   NOTIFIKÁCIE
+   ===================================================== */
+
+.toast-notification {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    padding: 16px 24px;
+    background: #FFFFFF;
+    border-radius: 6px;
+    border: 1px solid #E5E5E5;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 1000;
+    animation: slideIn 150ms ease-in-out;
+}
+
+.toast-notification.success {
+    border-left: 3px solid #10B981;
+    color: #1A1A1A;
+}
+
+.toast-notification.error {
+    border-left: 3px solid #DC2626;
+    color: #1A1A1A;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* =====================================================
+   MODAL
+   ===================================================== */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: #FFFFFF;
+    border-radius: 8px;
+    padding: 32px;
+    max-width: 600px;
+    width: 90%;
+    border: 1px solid #E5E5E5;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1A1A1A;
+    margin-bottom: 16px;
+}
+
+.modal-body {
+    font-size: 16px;
+    color: #6B6B6B;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.modal-input {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    border: 1px solid #E5E5E5;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-family: 'Inter', sans-serif;
+}
+
+.modal-input:focus {
+    outline: none;
+    border-color: #3B82F6;
+}
+
+/* Math Template Buttons */
+.math-template-btn {
+    padding: 12px;
+    background: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 150ms ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+}
+
+.math-template-btn:hover {
+    background: #F9FAFB;
+    border-color: #3B82F6;
+    transform: translateY(-1px);
+}
+
+.math-template-btn:active {
+    transform: translateY(0);
+}
+
+/* =====================================================
+   RESPONZIVITA
+   ===================================================== */
+
+@media (max-width: 1199px) {
+    .lesson-container {
+        max-width: 100%;
+        padding: 0 32px;
+    }
+}
+
+@media (max-width: 767px) {
+    .lesson-page {
+        padding: 24px 16px;
+    }
+
+    .lesson-form {
+        padding: 24px;
+    }
+
+    .lesson-title {
+        font-size: 24px;
+    }
+
+    .markdown-toolbar {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 8px;
+    }
+
+    .toolbar-group {
+        padding: 4px;
+    }
+
+    .view-toggle {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 8px;
+    }
+
+    .markdown-content-wrapper {
+        flex-direction: column;
+    }
+
+    .markdown-preview-pane {
+        border-left: none;
+        border-top: 1px solid #E5E5E5;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .form-actions-left {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+
+    .btn-delete {
+        width: 100%;
+        text-align: center;
+        padding: 14px;
+    }
+}
+
+/* =====================================================
+   CHYBY A VALIDÁCIA
+   ===================================================== */
+
+.form-error {
+    display: block;
+    font-size: 14px;
+    color: #DC2626;
+    margin-top: 8px;
+}
+
+.form-input.error {
+    border-color: #DC2626;
+}
+
+.form-input.error:focus {
+    border-color: #DC2626;
+}
+
+.alert-box {
+    padding: 16px 20px;
+    border-radius: 6px;
+    margin-bottom: 24px;
+    font-size: 14px;
+}
+
+.alert-box.error {
+    background: #FEE2E2;
+    border: 1px solid #FCA5A5;
+    color: #991B1B;
+}
+
+.alert-box ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.alert-box li {
+    margin: 4px 0;
+}
