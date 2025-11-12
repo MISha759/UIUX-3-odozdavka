@@ -45,22 +45,29 @@ class MarkdownEditor {
         const html = this.parseMarkdown(markdown);
         this.preview.innerHTML = html;
         
-        // Render math with MathJax
-        this.renderMath();
+        // Render math with MathJax - wait a bit for DOM to be ready
+        setTimeout(() => {
+            this.renderMath();
+        }, 10);
     }
     
     /**
      * Render mathematical formulas with MathJax
      */
     renderMath() {
-        if (!this.preview || typeof MathJax === 'undefined') return;
+        if (!this.preview) return;
         
-        try {
-            MathJax.typesetPromise([this.preview]).catch((err) => {
-                console.error('MathJax rendering error:', err);
-            });
-        } catch (error) {
-            console.error('MathJax error:', error);
+        if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
+            try {
+                MathJax.typesetClear([this.preview]);
+                MathJax.typesetPromise([this.preview]).catch((err) => {
+                    console.error('MathJax rendering error:', err);
+                });
+            } catch (error) {
+                console.error('MathJax error:', error);
+            }
+        } else {
+            console.warn('MathJax not loaded yet');
         }
     }
     
@@ -70,7 +77,24 @@ class MarkdownEditor {
     parseMarkdown(markdown) {
         let html = markdown;
         
-        // Store code blocks first to protect them
+        // Store math formulas first to protect them
+        const mathStore = [];
+        
+        // Block math $$...$$
+        html = html.replace(/\$\$([\s\S]*?)\$\$/g, (match) => {
+            const id = mathStore.length;
+            mathStore.push({ type: 'block', content: match });
+            return `___MATHBLOCK${id}___`;
+        });
+        
+        // Inline math $...$
+        html = html.replace(/\$([^\$\n]+?)\$/g, (match) => {
+            const id = mathStore.length;
+            mathStore.push({ type: 'inline', content: match });
+            return `___MATHINLINE${id}___`;
+        });
+        
+        // Store code blocks to protect them
         const codeBlocks = [];
         html = html.replace(/```(\w+)?\n([\s\S]*?)```/g, (match, lang, code) => {
             const id = codeBlocks.length;
@@ -95,9 +119,9 @@ class MarkdownEditor {
         html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
         html = html.replace(/__([^_]+)__/g, '<strong>$1</strong>');
         
-        // Italic (*text* or _text_) - but not $...$
+        // Italic (*text* or _text_)
         html = html.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
-        html = html.replace(/(?<!\$)_([^_\n]+)_(?!\$)/g, '<em>$1</em>');
+        html = html.replace(/_([^_\n]+)_/g, '<em>$1</em>');
         
         // Images ![alt](url) - MUST be before regular links!
         html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" loading="lazy" />');
@@ -121,7 +145,7 @@ class MarkdownEditor {
         
         // Line breaks to paragraphs
         html = html.split('\n\n').map(para => {
-            // Don't wrap if it's already HTML or contains code/math placeholders
+            // Don't wrap if it's already HTML or contains placeholders
             if (!para.match(/^<[hupd]/) && !para.includes('___')) {
                 return `<p>${para.replace(/\n/g, '<br>')}</p>`;
             }
@@ -147,7 +171,11 @@ class MarkdownEditor {
             html = html.replace(`___INLINECODE${id}___`, `<code>${escaped}</code>`);
         });
         
-        // Math formulas stay as-is - MathJax will find and render them
+        // Restore math formulas - keep them intact for MathJax
+        mathStore.forEach((item, id) => {
+            const placeholder = item.type === 'block' ? `___MATHBLOCK${id}___` : `___MATHINLINE${id}___`;
+            html = html.replace(placeholder, item.content);
+        });
         
         return html;
     }
@@ -725,7 +753,8 @@ class MarkdownEditor {
             const formula = formulaInput.value.trim().replace(/■/g, '\\Box');
             if (formula && typeof MathJax !== 'undefined') {
                 try {
-                    mathPreview.innerHTML = `\\(${formula}\\)`;
+                    mathPreview.innerHTML = `$${formula}$`;
+                    MathJax.typesetClear([mathPreview]);
                     MathJax.typesetPromise([mathPreview]).catch((err) => {
                         mathPreview.innerHTML = '<span style="color: #DC2626;">Chyba syntaxe</span>';
                     });
@@ -798,7 +827,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const preview = document.getElementById('markdown-preview');
     
     if (textarea) {
-        window.markdownEditor = new MarkdownEditor('markdown-content', 'markdown-preview');
+        // Wait for MathJax to load
+        const initEditor = () => {
+            window.markdownEditor = new MarkdownEditor('markdown-content', 'markdown-preview');
+            
+            // Initial render with MathJax
+            if (textarea.value.trim()) {
+                window.markdownEditor.updatePreview();
+            }
+        };
+        
+        if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
+            initEditor();
+        } else {
+            // Wait for MathJax to load
+            setTimeout(initEditor, 500);
+        }
         
         // Toolbar button handlers
         document.querySelectorAll('[data-action]').forEach(button => {
