@@ -432,8 +432,6 @@ body {
     flex-shrink: 0;
     background: #FFFFFF;
     border: 1px solid #E5E7EB;
-    border-radius: 12px;
-    padding: 24px;
     max-height: calc(100vh - 120px);
     overflow-y: auto;
 }
@@ -499,35 +497,26 @@ body {
 .lesson-detail-content {
     flex: 1;
     min-width: 0;
-    background: #FFFFFF;
+    background: #DBEAFE;
     border-radius: 0;
     border: none;
     border-left: 1px solid #E5E7EB;
     padding: 48px;
     min-height: 100vh;
+    display: flex;
+    justify-content: center;
 }
-
-/* Адаптивность для мобильных */
-@media (max-width: 1024px) {
-    .lesson-content-wrapper {
-        flex-direction: column;
-    }
-    
-    .lesson-sidebar {
-        position: static;
-        width: 100%;
-        max-height: none;
-    }
-}
-
-/* =====================================================
-   MARKDOWN OBSAH - STYLING
-   ===================================================== */
 
 .markdown-content {
     font-size: 17px;
     line-height: 1.8;
     color: #374151;
+    max-width: 900px;
+    width: 100%;
+    background: #FFFFFF;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .markdown-content h1 {
@@ -636,6 +625,10 @@ body {
     margin: 32px 0;
     color: #6B7280;
     font-style: italic;
+}
+
+.markdown-content hr {
+    display: none;
 }
 
 /* Matematické výrazy (KaTeX) */
@@ -763,6 +756,19 @@ body {
 
     .lesson-detail-content {
         padding: 24px 20px;
+    }
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 1024px) {
+    .lesson-content-wrapper {
+        flex-direction: column;
+    }
+    
+    .lesson-sidebar {
+        position: static;
+        width: 100%;
+        max-height: none;
     }
 }
 

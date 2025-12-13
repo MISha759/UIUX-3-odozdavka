@@ -12,7 +12,7 @@
 
             <article class="lesson-detail-content">
                 <div class="markdown-content" id="lesson-content">
-                    {!! $lesson->content !!}
+                    {!! str_replace("---","",$lesson->content) !!}
                 </div>
             </article>
         </div>
