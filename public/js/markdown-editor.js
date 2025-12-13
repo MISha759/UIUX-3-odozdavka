@@ -45,29 +45,30 @@ class MarkdownEditor {
         const html = this.parseMarkdown(markdown);
         this.preview.innerHTML = html;
         
-        // Render math with MathJax - wait a bit for DOM to be ready
-        setTimeout(() => {
-            this.renderMath();
-        }, 10);
+        // Render math with KaTeX immediately
+        this.renderMath();
     }
     
     /**
-     * Render mathematical formulas with MathJax
+     * Render mathematical formulas with KaTeX
      */
     renderMath() {
         if (!this.preview) return;
         
-        if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
+        if (typeof renderMathInElement === 'function') {
             try {
-                MathJax.typesetClear([this.preview]);
-                MathJax.typesetPromise([this.preview]).catch((err) => {
-                    console.error('MathJax rendering error:', err);
+                renderMathInElement(this.preview, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false}
+                    ],
+                    throwOnError: false,
+                    trust: true,
+                    strict: false
                 });
             } catch (error) {
-                console.error('MathJax error:', error);
+                console.error('KaTeX rendering error:', error);
             }
-        } else {
-            console.warn('MathJax not loaded yet');
         }
     }
     
@@ -77,21 +78,21 @@ class MarkdownEditor {
     parseMarkdown(markdown) {
         let html = markdown;
         
-        // Store math formulas first to protect them
+        // Escape special characters first but protect math
         const mathStore = [];
         
-        // Block math $$...$$
+        // Store block math $$...$$ (multiline)
         html = html.replace(/\$\$([\s\S]*?)\$\$/g, (match) => {
             const id = mathStore.length;
             mathStore.push({ type: 'block', content: match });
-            return `___MATHBLOCK${id}___`;
+            return `〖MATHBLOCK${id}〗`;
         });
         
-        // Inline math $...$
+        // Store inline math $...$
         html = html.replace(/\$([^\$\n]+?)\$/g, (match) => {
             const id = mathStore.length;
             mathStore.push({ type: 'inline', content: match });
-            return `___MATHINLINE${id}___`;
+            return `〖MATHINLINE${id}〗`;
         });
         
         // Store code blocks to protect them
@@ -99,7 +100,7 @@ class MarkdownEditor {
         html = html.replace(/```(\w+)?\n([\s\S]*?)```/g, (match, lang, code) => {
             const id = codeBlocks.length;
             codeBlocks.push({ lang: lang || 'text', code: code.trim() });
-            return `___CODEBLOCK${id}___`;
+            return `〖CODEBLOCK${id}〗`;
         });
         
         // Store inline code
@@ -107,7 +108,7 @@ class MarkdownEditor {
         html = html.replace(/`([^`]+)`/g, (match, code) => {
             const id = inlineCodes.length;
             inlineCodes.push(code);
-            return `___INLINECODE${id}___`;
+            return `〖INLINECODE${id}〗`;
         });
         
         // Headers
@@ -146,7 +147,7 @@ class MarkdownEditor {
         // Line breaks to paragraphs
         html = html.split('\n\n').map(para => {
             // Don't wrap if it's already HTML or contains placeholders
-            if (!para.match(/^<[hupd]/) && !para.includes('___')) {
+            if (!para.match(/^<[hupd]/) && !para.includes('〖')) {
                 return `<p>${para.replace(/\n/g, '<br>')}</p>`;
             }
             return para;
@@ -158,7 +159,7 @@ class MarkdownEditor {
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            html = html.replace(`___CODEBLOCK${id}___`, 
+            html = html.replace(`〖CODEBLOCK${id}〗`, 
                 `<pre><code class="language-${item.lang}">${escaped}</code></pre>`);
         });
         
@@ -168,12 +169,12 @@ class MarkdownEditor {
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-            html = html.replace(`___INLINECODE${id}___`, `<code>${escaped}</code>`);
+            html = html.replace(`〖INLINECODE${id}〗`, `<code>${escaped}</code>`);
         });
         
-        // Restore math formulas - keep them intact for MathJax
+        // Restore math formulas - IMPORTANT: restore as-is for KaTeX
         mathStore.forEach((item, id) => {
-            const placeholder = item.type === 'block' ? `___MATHBLOCK${id}___` : `___MATHINLINE${id}___`;
+            const placeholder = item.type === 'block' ? `〖MATHBLOCK${id}〗` : `〖MATHINLINE${id}〗`;
             html = html.replace(placeholder, item.content);
         });
         
@@ -827,21 +828,35 @@ document.addEventListener('DOMContentLoaded', () => {
     const preview = document.getElementById('markdown-preview');
     
     if (textarea) {
-        // Wait for MathJax to load
+        // Wait for KaTeX to load
         const initEditor = () => {
             window.markdownEditor = new MarkdownEditor('markdown-content', 'markdown-preview');
             
-            // Initial render with MathJax
+            // Initial render with KaTeX
             if (textarea.value.trim()) {
                 window.markdownEditor.updatePreview();
             }
         };
         
-        if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
+        if (typeof renderMathInElement === 'function') {
             initEditor();
         } else {
-            // Wait for MathJax to load
-            setTimeout(initEditor, 500);
+            // Wait for KaTeX auto-render to load
+            const checkKaTeX = setInterval(() => {
+                if (typeof renderMathInElement === 'function') {
+                    clearInterval(checkKaTeX);
+                    initEditor();
+                }
+            }, 100);
+            
+            // Timeout after 5 seconds
+            setTimeout(() => {
+                clearInterval(checkKaTeX);
+                if (typeof renderMathInElement !== 'function') {
+                    console.warn('KaTeX not loaded, initializing editor anyway');
+                    initEditor();
+                }
+            }, 5000);
         }
         
         // Toolbar button handlers

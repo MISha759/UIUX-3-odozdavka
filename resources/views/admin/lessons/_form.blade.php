@@ -15,6 +15,21 @@
 </div>
 
 <div class="form-group">
+    <label for="short_description" class="form-label">Krátky popis (preview)</label>
+    <textarea 
+        class="form-input @error('short_description') error @enderror" 
+        id="short_description" 
+        name="short_description" 
+        rows="3"
+        style="height: auto; padding: 12px 16px; resize: vertical;"
+        placeholder="Stručný popis lekcie, ktorý sa zobrazí na hlavnej stránke (max 150 znakov odporúčané)"
+    >{{ old('short_description', $lesson->short_description ?? '') }}</textarea>
+    @error('short_description')
+        <span class="form-error">{{ $message }}</span>
+    @enderror
+</div>
+
+<div class="form-group">
     <label for="content" class="form-label">Obsah lekcie</label>
     
     <div class="markdown-editor-wrapper view-mode-split">
@@ -121,6 +136,9 @@
     @endif
 </div>
 
+<!-- KaTeX JavaScript - load before markdown editor -->
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
 <script src="{{ asset('js/markdown-editor.js') }}"></script>
 @if(isset($lesson) && $lesson->id)
 <script>

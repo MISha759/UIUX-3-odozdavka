@@ -33,11 +33,13 @@ class LessonsController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
+            'short_description' => 'nullable|string|max:500',
             'content' => 'nullable|string',
         ]);
 
         $lesson = Lesson::create([
             'title' => $validated['title'],
+            'short_description' => $validated['short_description'] ?? null,
             'content' => $validated['content'],
         ]);
 
@@ -74,11 +76,13 @@ class LessonsController extends Controller
         
         $validated = $request->validate([
             'title' => 'required|string|max:255',
+            'short_description' => 'nullable|string|max:500',
             'content' => 'nullable|string',
         ]);
 
         $lesson->update([
             'title' => $validated['title'],
+            'short_description' => $validated['short_description'] ?? null,
             'content' => $validated['content'],
         ]);
 

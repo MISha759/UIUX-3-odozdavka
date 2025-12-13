@@ -4,10 +4,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Admin\UserController;
 use App\Http\Admin\LessonsController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\LessonsPublicController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Verejné stránky pre študentov
+Route::get('/', [LessonsPublicController::class, 'index'])->name('lessons.index');
+Route::get('/lekcie/{id}', [LessonsPublicController::class, 'show'])->name('lessons.show');
 
 // Authentication routes
 Route::middleware('guest')->group(function () {
