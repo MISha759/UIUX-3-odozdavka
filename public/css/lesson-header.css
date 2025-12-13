@@ -1,0 +1,57 @@
+.lesson-header {
+    background: #FFFFFF;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 24px 0;
+    margin-bottom: 0;
+}
+
+.lesson-header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.lesson-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #90A3BF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    transition: color 0.2s;
+}
+
+.lesson-back-link:hover {
+    color: #2B7FFF;
+}
+
+.back-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.lesson-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0;
+    line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+    .lesson-header {
+        padding: 16px 0;
+        margin-bottom: 24px;
+    }
+    
+    .lesson-header-content {
+        padding: 0 16px;
+    }
+    
+    .lesson-title {
+        font-size: 24px;
+    }
+}
+

@@ -81,7 +81,7 @@ function attachThemeListeners() {
             
             if (heading) {
                 const elementPosition = heading.getBoundingClientRect().top + window.pageYOffset;
-                const offsetPosition = elementPosition - 40;
+                const offsetPosition = elementPosition - 100;
                 window.scrollTo({
                     top: offsetPosition,
                     behavior: 'smooth'

@@ -151,7 +151,7 @@ body {
    ===================================================== */
 
 .lessons-page {
-    padding: 64px 24px;
+    padding: 0px 24px;
 }
 
 .lessons-container {
@@ -344,11 +344,15 @@ body {
    ===================================================== */
 
 .lesson-detail-page {
-    padding: 64px 24px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
 }
 
 .lesson-detail-container {
     max-width: 1400px;
+    width: 100%;
     margin: 0 auto;
 }
 
@@ -413,8 +417,11 @@ body {
 /* Obsah lekcie */
 .lesson-content-wrapper {
     display: flex;
-    gap: 48px;
+    gap: 0;
     align-items: flex-start;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 /* Боковая панель с навигацией */
@@ -493,9 +500,11 @@ body {
     flex: 1;
     min-width: 0;
     background: #FFFFFF;
-    border-radius: 12px;
-    border: 1px solid #E5E7EB;
+    border-radius: 0;
+    border: none;
+    border-left: 1px solid #E5E7EB;
     padding: 48px;
+    min-height: 100vh;
 }
 
 /* Адаптивность для мобильных */
@@ -737,7 +746,7 @@ body {
 @media (max-width: 480px) {
     .lessons-page,
     .lesson-detail-page {
-        padding: 48px 16px;
+        padding: 0px 16px;
     }
 
     .page-header {
