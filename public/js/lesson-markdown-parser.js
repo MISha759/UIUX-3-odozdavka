@@ -9,6 +9,7 @@ export function parseMarkdown(markdown) {
     const mathStore = [];
     const codeBlocks = [];
     const inlineCodes = [];
+    let headingIndex = 0;
     
     // Store block math $$...$$ (multiline)
     html = html.replace(/\$\$([\s\S]*?)\$\$/g, (match) => {
@@ -38,10 +39,32 @@ export function parseMarkdown(markdown) {
         return `〖INLINECODE${id}〗`;
     });
     
-    // Headers
-    html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
-    html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
-    html = html.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+    // Headers with IDs - обрабатываем построчно для правильного порядка
+    const lines = html.split('\n');
+    html = lines.map(line => {
+        // H3
+        if (/^###\s+(.+)$/.test(line)) {
+            const text = line.match(/^###\s+(.+)$/)[1];
+            const result = `<h3 id="heading-${headingIndex}">${text}</h3>`;
+            headingIndex++;
+            return result;
+        }
+        // H2
+        else if (/^##\s+(.+)$/.test(line)) {
+            const text = line.match(/^##\s+(.+)$/)[1];
+            const result = `<h2 id="heading-${headingIndex}">${text}</h2>`;
+            headingIndex++;
+            return result;
+        }
+        // H1
+        else if (/^#\s+(.+)$/.test(line)) {
+            const text = line.match(/^#\s+(.+)$/)[1];
+            const result = `<h1 id="heading-${headingIndex}">${text}</h1>`;
+            headingIndex++;
+            return result;
+        }
+        return line;
+    }).join('\n');
     
     // Bold (**text** or __text__)
     html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
