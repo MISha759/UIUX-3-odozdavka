@@ -432,7 +432,6 @@ body {
     flex-shrink: 0;
     background: #FFFFFF;
     border: 1px solid #E5E7EB;
-    max-height: calc(100vh - 120px);
     overflow-y: auto;
 }
 
@@ -497,12 +496,13 @@ body {
 .lesson-detail-content {
     flex: 1;
     min-width: 0;
-    background: #DBEAFE;
+    background: #126DFA;
     border-radius: 0;
     border: none;
     border-left: 1px solid #E5E7EB;
-    padding: 48px;
     min-height: 100vh;
+    padding: 10px;
+    padding-right: 20px;;
     display: flex;
     justify-content: center;
 }
@@ -511,10 +511,9 @@ body {
     font-size: 17px;
     line-height: 1.8;
     color: #374151;
-    max-width: 900px;
     width: 100%;
+    padding: 22px;
     background: #FFFFFF;
-    padding: 32px;
     border-radius: 12px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
