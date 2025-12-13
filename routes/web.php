@@ -10,6 +10,14 @@ use App\Http\Controllers\LessonsPublicController;
 Route::get('/', [LessonsPublicController::class, 'index'])->name('lessons.index');
 Route::get('/lekcie/{id}', [LessonsPublicController::class, 'show'])->name('lessons.show');
 
+// Language switcher
+Route::post('/set-language/{lang}', function ($lang) {
+    if (in_array($lang, ['sk', 'en'])) {
+        session(['lang' => $lang]);
+    }
+    return response()->json(['success' => true]);
+})->name('set.language');
+
 // Authentication routes
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');

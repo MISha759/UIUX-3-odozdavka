@@ -3,12 +3,10 @@ $lang = session('lang', 'sk');
 $translations = [
     'sk' => [
         'search_placeholder' => 'Rýchle vyhľadávanie',
-        'all_lessons' => 'Všetky lekcie',
         'switch_lang' => 'EN',
     ],
     'en' => [
         'search_placeholder' => 'Quick search',
-        'all_lessons' => 'All lessons',
         'switch_lang' => 'SK',
     ],
 ];
@@ -20,7 +18,12 @@ $t = function($key) use ($translations, $lang) {
 <header class="app-header">
     <div class="app-header__container">
         <a href="{{ route('lessons.index') }}" class="app-header__logo">
-            <div class="app-header__logo-circle">F</div>
+            <div class="app-header__logo-icon">
+                <svg viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="19" stroke="#2B7FFF" stroke-width="2" fill="#FFFFFF"/>
+                    <text x="20" y="28" text-anchor="middle" fill="#2B7FFF" font-size="20" font-weight="600" font-family="Inter, sans-serif">F</text>
+                </svg>
+            </div>
             <span class="app-header__logo-text">Fyzika 1</span>
         </a>
 
@@ -34,12 +37,6 @@ $t = function($key) use ($translations, $lang) {
                 placeholder="{{ $t('search_placeholder') }}"
             />
         </div>
-
-        <nav class="app-header__nav">
-            <a href="{{ route('lessons.index') }}" class="app-header__nav-link {{ request()->routeIs('lessons.index') ? 'app-header__nav-link--active' : '' }}">
-                {{ $t('all_lessons') }}
-            </a>
-        </nav>
 
         <div class="app-header__actions">
             <button class="app-header__lang-btn" onclick="toggleLanguage()">

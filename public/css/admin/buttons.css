@@ -1,0 +1,102 @@
+/* =====================================================
+   ADMIN BUTTONS
+   ===================================================== */
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: #2B7FFF;
+    color: #FFFFFF;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.btn-primary:hover {
+    background: #1E6FE6;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(43, 127, 255, 0.3);
+}
+
+.btn-primary svg {
+    width: 20px;
+    height: 20px;
+}
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-action svg {
+    width: 16px;
+    height: 16px;
+}
+
+.btn-info {
+    background: #2B7FFF;
+    color: #FFFFFF;
+}
+
+.btn-info:hover {
+    background: #1E6FE6;
+    transform: translateY(-1px);
+}
+
+.btn-edit {
+    background: #8B5CF6;
+    color: #FFFFFF;
+}
+
+.btn-edit:hover {
+    background: #7C3AED;
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    background: #EF4444;
+    color: #FFFFFF;
+}
+
+.btn-delete:hover {
+    background: #DC2626;
+    transform: translateY(-1px);
+}
+
+.btn-actions-group {
+    display: inline-flex;
+    gap: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .btn-primary {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .btn-action {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    .btn-actions-group {
+        gap: 6px;
+    }
+}

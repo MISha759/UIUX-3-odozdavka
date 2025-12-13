@@ -1,0 +1,158 @@
+.lesson-sidebar {
+    width: 320px;
+    background: #FFFFFF;
+    border-right: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
+}
+
+.sidebar-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.sidebar-tab {
+    padding: 16px;
+    background: #FFFFFF;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.sidebar-tab:hover {
+    color: #2B7FFF;
+    background: #f9fafb;
+}
+
+.sidebar-tab.active {
+    color: #2B7FFF;
+}
+
+.sidebar-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #2B7FFF;
+}
+
+.sidebar-content {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.sidebar-nav {
+    display: none;
+    padding: 8px 0;
+}
+
+.sidebar-nav.active {
+    display: block;
+}
+
+.sidebar-empty {
+    padding: 24px 16px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+.theme-item {
+    margin: 4px 0;
+}
+
+.theme-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #2B7FFF;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    margin: 0 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    width: calc(100% - 16px);
+}
+
+.theme-header:hover {
+    background: #1e6fef;
+}
+
+.theme-header.expanded {
+    border-radius: 8px 8px 0 0;
+}
+
+.theme-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+}
+
+.theme-header.expanded .theme-icon {
+    transform: rotate(180deg);
+}
+
+.theme-sublist {
+    display: none;
+    background: #DBEAFE;
+    border-radius: 0 0 8px 8px;
+    margin: 0 8px 4px 8px;
+    padding: 4px 0;
+}
+
+.theme-sublist.expanded {
+    display: block;
+}
+
+.subtheme-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px 10px 44px;
+    color: #1e40af;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.subtheme-item:hover {
+    background: rgba(43, 127, 255, 0.1);
+}
+
+.subtheme-item.active {
+    background: rgba(43, 127, 255, 0.15);
+    font-weight: 600;
+}
+
+.subtheme-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+    .lesson-sidebar {
+        width: 100%;
+        position: relative;
+    }
+}

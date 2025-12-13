@@ -35,30 +35,29 @@
     flex-shrink: 0;
 }
 
-.app-header__logo-circle {
+.app-header__logo-icon {
     width: 40px;
     height: 40px;
-    background: #2B7FFF;
-    color: #FFFFFF;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.app-header__logo-icon svg {
+    width: 100%;
+    height: 100%;
 }
 
 .app-header__logo-text {
     font-size: 18px;
     font-weight: 600;
-    color: #1F2937;
+    color: #2B7FFF;
 }
 
 /* Search */
 .app-header__search {
     position: relative;
-    flex: 0 0 320px;
-    max-width: 320px;
+    flex: 1;
+    max-width: 600px;
+    margin: 0 auto;
 }
 
 .app-header__search-icon {
@@ -77,7 +76,7 @@
     height: 40px;
     padding: 0 12px 0 40px;
     border: 1px solid #E5E7EB;
-    border-radius: 8px;
+    border-radius: 20px;
     font-size: 14px;
     color: #1F2937;
     background: #FFFFFF;
@@ -94,52 +93,29 @@
     color: #9CA3AF;
 }
 
-/* Navigation */
-.app-header__nav {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex: 1;
-}
-
-.app-header__nav-link {
-    padding: 8px 16px;
-    font-size: 14px;
-    font-weight: 500;
-    color: #6B7280;
-    text-decoration: none;
-    border-radius: 6px;
-    transition: all 0.2s;
-}
-
-.app-header__nav-link:hover {
-    color: #2B7FFF;
-    background: #DBEAFE;
-}
-
-.app-header__nav-link--active {
-    color: #2B7FFF;
-    background: #DBEAFE;
-}
-
 /* Actions */
 .app-header__actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
     flex-shrink: 0;
+    margin-left: auto;
 }
 
 .app-header__lang-btn {
-    padding: 8px 12px;
+    width: 40px;
+    height: 40px;
     font-size: 14px;
     font-weight: 500;
     color: #6B7280;
     background: #FFFFFF;
     border: 1px solid #E5E7EB;
-    border-radius: 6px;
+    border-radius: 50%;
     cursor: pointer;
     transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .app-header__lang-btn:hover {
@@ -156,7 +132,7 @@
     justify-content: center;
     background: #FFFFFF;
     border: 1px solid #E5E7EB;
-    border-radius: 8px;
+    border-radius: 50%;
     cursor: pointer;
     transition: all 0.2s;
 }
@@ -183,7 +159,16 @@
 }
 
 .dark-theme .app-header__logo-text {
-    color: #F9FAFB;
+    color: #2B7FFF;
+}
+
+.dark-theme .app-header__logo-icon circle {
+    stroke: #2B7FFF;
+    fill: #1F2937;
+}
+
+.dark-theme .app-header__logo-icon text {
+    fill: #2B7FFF;
 }
 
 .dark-theme .app-header__search-input {
@@ -198,20 +183,6 @@
 
 .dark-theme .app-header__search-icon {
     color: #9CA3AF;
-}
-
-.dark-theme .app-header__nav-link {
-    color: #D1D5DB;
-}
-
-.dark-theme .app-header__nav-link:hover {
-    color: #2B7FFF;
-    background: rgba(43, 127, 255, 0.1);
-}
-
-.dark-theme .app-header__nav-link--active {
-    color: #2B7FFF;
-    background: rgba(43, 127, 255, 0.1);
 }
 
 .dark-theme .app-header__lang-btn {
@@ -251,10 +222,6 @@
         max-width: none;
     }
 
-    .app-header__nav {
-        display: none;
-    }
-
     .app-header__logo-text {
         display: none;
     }
@@ -262,7 +229,6 @@
 
 @media (max-width: 480px) {
     .app-header__lang-btn {
-        padding: 8px;
         font-size: 12px;
     }
 }
