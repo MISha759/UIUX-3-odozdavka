@@ -273,12 +273,36 @@
 
 .test-question-header {
     margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.btn-exit-test {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-exit-test:hover {
+    background: #F3F4F6;
+}
+
+.btn-exit-test:hover svg path {
+    stroke: #2B7FFF;
 }
 
 .test-question-number {
     font-size: 14px;
     font-weight: 500;
     color: #2B7FFF;
+    flex: 1;
 }
 
 .test-question-content {

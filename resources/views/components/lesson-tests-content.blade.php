@@ -48,6 +48,11 @@
 
         <div class="test-question-panel" style="display: none;">
             <div class="test-question-header">
+                <button class="btn-exit-test" id="btn-exit-test">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M6 18L18 6M6 6l12 12" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
                 <span class="test-question-number" id="question-number">Otázka 1 z 5</span>
             </div>
             <div class="test-question-content">
@@ -94,13 +99,13 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                         <path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
-                    Opakovať test
+                    <span>Opakovať test</span>
                 </button>
                 <button class="btn-test-back-to-topic" id="btn-test-back-to-topic">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                         <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#2B7FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
-                    Späť k téme
+                    <span>Späť k téme</span>
                 </button>
             </div>
         </div>

@@ -351,7 +351,7 @@ body {
 }
 
 .lesson-detail-container {
-    max-width: 1400px; /*FIXME: GRISHA*/
+    /* max-width: 1400px; FIXME: GRISHA */
     width: 100%;
     margin: 0 auto;
 }
@@ -420,7 +420,7 @@ body {
     gap: 0;
     align-items: flex-start;
     width: 100%;
-    max-width: 1400px;/*FIXME: GRISHA*/
+    /* max-width: 1400px;FIXME: GRISHA */
     margin: 0 auto;
 }
 
