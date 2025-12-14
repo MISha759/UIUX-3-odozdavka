@@ -58,14 +58,4 @@ function toggleLanguage() {
     fetch('/set-language/' + newLang, { method: 'POST', headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' } })
         .then(() => window.location.reload());
 }
-
-function toggleTheme() {
-    document.documentElement.classList.toggle('dark-theme');
-    const isDark = document.documentElement.classList.contains('dark-theme');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-}
-
-if (localStorage.getItem('theme') === 'dark') {
-    document.documentElement.classList.add('dark-theme');
-}
 </script>

@@ -6,7 +6,9 @@
     <title>@yield('title', 'Študijný portál')</title>
     <link rel="stylesheet" href="{{ asset('css/header.css') }}">
     <link rel="stylesheet" href="{{ asset('css/public-lessons.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/dark-theme.css') }}">
     @stack('styles')
+    <script src="{{ asset('js/theme-toggle.js') }}"></script>
 </head>
 <body>
     @include('components.header')
