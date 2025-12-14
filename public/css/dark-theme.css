@@ -441,3 +441,33 @@
 [data-theme="dark"] .markdown-content li::marker {
   color: #2B7FFF;
 }
+
+[data-theme="dark"] .info-card {
+  background: var(--bg-secondary);
+  border-color: var(--border-primary);
+}
+
+[data-theme="dark"] .info-title {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .info-text {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .features-card {
+  background: var(--bg-tertiary);
+  border-color: var(--border-primary);
+}
+
+[data-theme="dark"] .features-title {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .feature-item {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .feature-icon {
+  color: #2B7FFF;
+}
