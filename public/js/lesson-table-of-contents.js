@@ -7,6 +7,19 @@ export function initializeSidebar() {
     initializeTabs();
     attachThemeListeners();
     observeActiveSection();
+    attachBackToTopicListener();
+}
+
+function attachBackToTopicListener() {
+    const backButton = document.querySelector('.btn-back-to-topic');
+    if (backButton) {
+        backButton.addEventListener('click', () => {
+            const themesTab = document.querySelector('.sidebar-tab[data-tab="themes"]');
+            if (themesTab) {
+                themesTab.click();
+            }
+        });
+    }
 }
 
 function initializeTabs() {
@@ -14,6 +27,7 @@ function initializeTabs() {
     const navs = document.querySelectorAll('.sidebar-nav');
     const lessonContent = document.getElementById('lesson-content');
     const testContent = document.getElementById('test-content');
+    const sidebar = document.getElementById('lesson-sidebar');
     
     if (tabs.length === 0) {
         console.warn('No sidebar tabs found');
@@ -35,10 +49,18 @@ function initializeTabs() {
             
             if (targetTab === 'themes') {
                 if (lessonContent) lessonContent.style.display = 'block';
-                if (testContent) testContent.style.display = 'none';
+                if (testContent) {
+                    testContent.style.display = 'none';
+                    testContent.classList.remove('fullscreen');
+                }
+                if (sidebar) sidebar.classList.remove('hidden');
             } else if (targetTab === 'tests') {
                 if (lessonContent) lessonContent.style.display = 'none';
-                if (testContent) testContent.style.display = 'block';
+                if (testContent) {
+                    testContent.style.display = 'flex';
+                    testContent.classList.add('fullscreen');
+                }
+                if (sidebar) sidebar.classList.add('hidden');
             }
         });
     });
