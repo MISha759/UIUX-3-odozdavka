@@ -471,3 +471,105 @@
 [data-theme="dark"] .feature-icon {
   color: #2B7FFF;
 }
+
+[data-theme="dark"] .test-info-box {
+  background: var(--bg-tertiary);
+  border-color: var(--border-primary);
+}
+
+[data-theme="dark"] .test-info-box p {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .test-start-panel {
+  background: var(--bg-secondary);
+  border-color: #2B7FFF;
+}
+
+[data-theme="dark"] .test-start-icon {
+  background: rgba(43, 127, 255, 0.2);
+}
+
+[data-theme="dark"] .test-start-title {
+  color: #2B7FFF;
+}
+
+[data-theme="dark"] .test-start-description {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .test-meta-item {
+  background: rgba(43, 127, 255, 0.15);
+}
+
+[data-theme="dark"] .test-meta-item span {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .test-question-panel {
+  background: var(--bg-secondary);
+}
+
+[data-theme="dark"] .btn-exit-test:hover {
+  background: var(--bg-tertiary);
+}
+
+[data-theme="dark"] .test-question-title {
+  color: var(--text-primary);
+  background: rgba(43, 127, 255, 0.15);
+}
+
+[data-theme="dark"] .test-option {
+  background: var(--bg-tertiary);
+  border-color: var(--border-primary);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .test-option:hover {
+  border-color: #2B7FFF;
+  background: var(--bg-primary);
+}
+
+[data-theme="dark"] .test-option.selected {
+  border-color: #2B7FFF;
+  background: rgba(43, 127, 255, 0.15);
+}
+
+[data-theme="dark"] .test-option-radio {
+  border-color: var(--border-secondary);
+}
+
+[data-theme="dark"] .test-progress-label {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .test-progress-bar-fill-wrapper {
+  background: var(--bg-tertiary);
+}
+
+[data-theme="dark"] .btn-test-back {
+  background: var(--bg-secondary);
+  color: #2B7FFF;
+  border-color: #2B7FFF;
+}
+
+[data-theme="dark"] .btn-test-back:hover {
+  background: rgba(43, 127, 255, 0.15);
+}
+
+[data-theme="dark"] .test-results-panel {
+  background: var(--bg-secondary);
+  border-color: #2B7FFF;
+}
+
+[data-theme="dark"] .test-results-icon {
+  background: rgba(43, 127, 255, 0.2);
+}
+
+[data-theme="dark"] .test-results-title {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .test-results-description {
+  color: var(--text-secondary);
+}
