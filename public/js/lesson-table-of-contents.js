@@ -12,6 +12,13 @@ export function initializeSidebar() {
 function initializeTabs() {
     const tabs = document.querySelectorAll('.sidebar-tab');
     const navs = document.querySelectorAll('.sidebar-nav');
+    const lessonContent = document.getElementById('lesson-content');
+    const testContent = document.getElementById('test-content');
+    
+    if (tabs.length === 0) {
+        console.warn('No sidebar tabs found');
+        return;
+    }
     
     tabs.forEach(tab => {
         tab.addEventListener('click', () => {
@@ -21,13 +28,24 @@ function initializeTabs() {
             navs.forEach(n => n.classList.remove('active'));
             
             tab.classList.add('active');
-            document.getElementById(`${targetTab}-nav`).classList.add('active');
+            const targetNav = document.getElementById(`${targetTab}-nav`);
+            if (targetNav) {
+                targetNav.classList.add('active');
+            }
+            
+            if (targetTab === 'themes') {
+                if (lessonContent) lessonContent.style.display = 'block';
+                if (testContent) testContent.style.display = 'none';
+            } else if (targetTab === 'tests') {
+                if (lessonContent) lessonContent.style.display = 'none';
+                if (testContent) testContent.style.display = 'block';
+            }
         });
     });
 }
 
 function attachThemeListeners() {
-    const themeHeaders = document.querySelectorAll('.theme-header');
+    const themeHeaders = document.querySelectorAll('.theme-header:not(.test-header)');
     const subthemeItems = document.querySelectorAll('.subtheme-item');
     
     themeHeaders.forEach(header => {

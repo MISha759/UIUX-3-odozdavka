@@ -36,7 +36,7 @@
         </nav>
         
         <nav class="sidebar-nav" id="tests-nav">
-            <p class="sidebar-empty">Žiadne testy</p>
+            <p class="sidebar-empty">ZAČNITE TEST</p>
         </nav>
     </div>
 </aside>

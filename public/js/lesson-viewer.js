@@ -6,6 +6,7 @@
 import { parseMarkdown } from './lesson-markdown-parser.js';
 import { renderMath } from './lesson-math-renderer.js';
 import { initializeSidebar } from './lesson-table-of-contents.js';
+import { initializeTestsPanel } from './lesson-tests-panel.js';
 
 document.addEventListener('DOMContentLoaded', function() {
     const contentElement = document.getElementById('lesson-content');
@@ -28,4 +29,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Initialize sidebar with tabs and themes
     initializeSidebar();
+    
+    // Initialize tests panel
+    initializeTestsPanel();
 });
